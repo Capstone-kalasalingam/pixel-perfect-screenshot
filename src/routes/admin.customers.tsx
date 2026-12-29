@@ -1,0 +1,9 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {useState} from 'react';
+import {AdminLayout} from '@/components/medicare/admin';
+import {useDemo} from '@/components/medicare/store';
+import {Button} from '@/components/medicare/shared';
+import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import {money,pageHead} from '@/lib/demo';
+export const Route=createFileRoute('/admin/customers')({head:()=>pageHead('Manage customers'),component:Customers});
+function Customers(){const {customers,orders}=useDemo();const [email,setEmail]=useState('');const c=customers.find(c=>c.email===email);return <AdminLayout title="Customers" subtitle="Fictional customer records for a complete management UI preview." active="Customers"><div className="admin-panel table-scroll"><table><thead><tr><th>Customer name</th><th>Phone</th><th>Email</th><th>Registered</th><th>Orders</th><th>Action</th></tr></thead><tbody>{customers.map(c=><tr key={c.email}><td className="font-semibold">{c.name}</td><td>{c.phone}</td><td>{c.email}</td><td>{c.date}</td><td>{orders.filter(o=>o.email===c.email).length}</td><td><Button size="sm" variant="ghost" onClick={()=>setEmail(c.email)}>View customer</Button></td></tr>)}</tbody></table></div><Dialog open={!!c} onOpenChange={open=>!open&&setEmail('')}><DialogContent><DialogTitle>{c?.name}</DialogTitle><DialogDescription>Fictional customer contact and order history.</DialogDescription><p>{c?.email}</p><p>{c?.phone}</p><h3>Sample order history</h3>{orders.filter(o=>o.email===email).map(o=><div className="customer-order" key={o.id}><strong>{o.id}</strong><span className="status">{o.status}</span><strong>{money(o.total)}</strong></div>)}{!orders.some(o=>o.email===email)&&<p>No sample orders yet.</p>}</DialogContent></Dialog></AdminLayout>;}

@@ -1,23 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {ArrowRight,ArrowUpRight,ShieldCheck,Check,Package,Leaf} from 'lucide-react';
+import hero from '@/assets/medicare-hero.asset.json';
+import {PublicLayout,SectionTitle,ProductGrid,CategoryCards,Benefits,DemoNotice} from '@/components/medicare/shared';
+import {useDemo} from '@/components/medicare/store';
+import {pageHead} from '@/lib/demo';
+export const Route=createFileRoute('/')({head:()=>({...pageHead('Your partner in healthcare supply'),meta:[...pageHead('Your partner in healthcare supply').meta,{property:'og:image',content:hero.url},{name:'twitter:image',content:hero.url}]}),component:Home});
+function Home(){const {products}=useDemo();return <PublicLayout><section className="hero"><div className="container hero-grid"><div className="hero-copy"><div className="eyebrow"><span/> CARE THAT GOES FURTHER</div><h1>Your trusted partner in <em>pharmaceutical distribution.</em></h1><p>Quality healthcare products. Trusted distribution.<br className="desktop-break"/> A healthier tomorrow, together.</p><div className="hero-actions"><Link className="button-primary" to="/products">Explore Products <ArrowRight size={18}/></Link><Link className="button-outline" to="/contact">Contact Us <ArrowUpRight size={18}/></Link></div></div><div className="hero-visual"><img src={hero.url} alt="Fictional Medicare medicine packaging, bottles and tablet strips on blue display plinths" fetchPriority="high"/><div className="visual-card"><span className="visual-icon"><ShieldCheck size={24}/></span><span><strong>Healthcare, thoughtfully supplied.</strong><small>Care in every connection.</small></span></div><span className="hero-image-label">THE MEDICARE DEMO COLLECTION</span></div></div></section><div className="container"><Benefits/></div><section className="section container"><SectionTitle title="Care for every category" sub="Explore a considered range of pharmaceutical and healthcare products." link={false}/><CategoryCards/></section><section className="featured-section"><div className="container section"><SectionTitle title="Featured products" sub="A selection of everyday healthcare essentials, all in one place."/><ProductGrid products={products.filter(p=>p.featured).slice(0,8)}/><DemoNotice/></div></section><section className="section container about-preview"><div className="about-photo"><img src={hero.url} alt="The fictional Medicare pharmaceutical collection" loading="lazy"/><div className="about-photo-label"><Leaf size={22}/><span>Better healthcare.<br/><strong>Stronger connections.</strong></span></div></div><div className="about-copy"><span className="eyebrow">THE MEDICARE APPROACH</span><h2>Delivering healthcare<br/>products with trust.</h2><p>Medicare Pharma Distributors is committed to providing a wide selection of healthcare and pharmaceutical products through an organised and customer-focused distribution network.</p><div className="about-points"><span><Check size={16}/> A comprehensive product catalogue</span><span><Check size={16}/> Simple, transparent order management</span><span><Check size={16}/> People-first customer support</span></div><Link to="/about" className="button-outline">About Medicare <ArrowUpRight size={16}/></Link></div></section><section className="section container popular-section"><SectionTitle title="Popular in our catalogue" sub="Discover more from our fictional product collection."/><ProductGrid products={products.filter(p=>p.popular).slice(0,4)}/></section><section className="container contact-banner"><div><span className="contact-banner-icon"><Package size={30}/></span><h2>Let’s make healthcare<br/>supply simpler.</h2><p>Have a product question or a distribution enquiry? Let’s connect.</p></div><Link to="/contact" className="button-primary">Contact Us <ArrowUpRight size={18}/></Link></section></PublicLayout>;}

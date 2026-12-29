@@ -1,0 +1,9 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {useState} from 'react';
+import {AdminLayout,OrdersTable} from '@/components/medicare/admin';
+import {useDemo} from '@/components/medicare/store';
+import {Choice} from '@/components/medicare/shared';
+import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import {statuses,money,pageHead} from '@/lib/demo';
+export const Route=createFileRoute('/admin/orders')({head:()=>pageHead('Manage orders'),component:Orders});
+function Orders(){const {orders,setStatus}=useDemo();const [id,setId]=useState('');const selected=orders.find(o=>o.id===id);return <AdminLayout title="Orders" subtitle="Explore sample orders and update their status across the customer and admin views." active="Orders"><div className="admin-panel"><OrdersTable orders={orders} onView={o=>setId(o.id)}/></div><Dialog open={!!selected} onOpenChange={open=>!open&&setId('')}><DialogContent><DialogTitle>Order {selected?.id}</DialogTitle><DialogDescription>Sample order details. No real fulfilment takes place.</DialogDescription>{selected&&<><div className="order-detail"><h3>{selected.customer}</h3><p>{selected.email} · {selected.phone}</p><p>{selected.address}</p><p>{selected.date}</p>{selected.items.map(i=><div key={i.name}><span>{i.name} × {i.quantity}</span><strong>{money(i.price*i.quantity)}</strong></div>)}<div><strong>Total</strong><strong>{money(selected.total)}</strong></div></div><label>Order status</label><Choice label="Order status" value={selected.status} onChange={status=>setStatus(selected.id,status)} options={statuses.map(s=>({value:s,label:s}))}/><p className="text-sm text-muted-foreground">Changes are immediately reflected in the customer’s sample order history.</p></>}</DialogContent></Dialog></AdminLayout>;}

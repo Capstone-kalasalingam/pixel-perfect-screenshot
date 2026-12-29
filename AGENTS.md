@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with shared Medicare UI in src/components/medicare; keeps public and admin layouts separate without duplicating navigation.
+- DemoProvider owns in-memory fictional products, carts, customers and orders; UI-only scope requires no real authentication, persistence, payment or dispensing.
+- Maintain semantic design tokens in src/styles.css; medical-blue actions, green care accents, 12px cards and 8px controls keep the visual system coherent.
+- Keep media as Lovable asset pointers; generated fictional product photography never lives as repo binaries.
